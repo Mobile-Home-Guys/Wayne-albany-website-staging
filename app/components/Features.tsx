@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 /** The four promises from the old home page and Specials page, in the dealership's own words. */
 const perks = [
-  { n: "01", title: "Current deals", body: "Special pricing without compromising on craftsmanship, with a clearance home every month." },
+  { n: "01", title: "Current deals", body: "Special pricing without compromising on craftsmanship, plus a Clearance Sale on homes from our lot." },
   { n: "02", title: "Unbeatable selection", body: "Singlewides, doublewides and triplewides across six Live Oak series and over 100 floor plans." },
   { n: "03", title: "Reduced prices", body: "Live Oak buys materials in bulk and builds efficiently in the factory, and we pass the savings to you." },
   { n: "04", title: "Quality construction", body: "Built to meet and exceed the federal HUD code, third-party inspected, with Energy Star options." },

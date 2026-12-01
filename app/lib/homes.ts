@@ -34,12 +34,18 @@ export type Home = {
   tour: string | null;
   /** Floor plan drawing with elevation, room sizes and model number. */
   floorPlan: string | null;
-  /** Clearance price in dollars, from the dealership's Specials page. */
+  /** Clearance price in dollars, shown only once the dealership confirms it. */
   price?: number;
 };
 
-/** Current "Clearance Home of the Month" prices from the Specials page. */
-const CLEARANCE_PRICES: Record<string, number> = { gunner: 119900 };
+/**
+ * Homes in the Clearance Sale, in the order the dealership listed them (Dec 1, 2026). The Gunner sold and
+ * came off. Prices aren't published yet, so the section asks buyers to call.
+ */
+export const CLEARANCE_SALE = ["trenton", "messi", "boulder", "horizon", "monster-mansion", "buck-creek", "tswift"];
+
+/** Confirmed clearance prices by slug. Empty until the dealership signs off on prices for the site. */
+const CLEARANCE_PRICES: Record<string, number> = {};
 
 export const homes: Home[] = (raw as Omit<Home, "price">[]).map((h) => ({
   ...h,
@@ -52,10 +58,12 @@ export const homes: Home[] = (raw as Omit<Home, "price">[]).map((h) => ({
  */
 export const PHENOMENAL_FIVE = ["arlington", "biltmore", "saddlebrook", "bradford", "blakely"];
 
-/** Homes featured on the Specials page. */
-export const clearance = homes.filter((h) => h.price);
-
 export const getHome = (slug: string) => homes.find((h) => h.slug === slug);
+
+/** Homes in the Clearance Sale, shown on the home page and the Specials page. */
+export const clearance: Home[] = CLEARANCE_SALE.flatMap((slug) => getHome(slug) ?? []);
+
+export const isClearance = (slug: string) => CLEARANCE_SALE.includes(slug);
 
 export const cover = (h: Home) => h.images[0];
 

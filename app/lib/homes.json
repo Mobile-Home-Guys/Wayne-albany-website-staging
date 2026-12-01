@@ -260,6 +260,47 @@
   "floorPlan": "/homes/bradford/floorplan.jpg"
  },
  {
+  "slug": "buck-creek",
+  "name": "Buck Creek",
+  "beds": 3,
+  "baths": 2.0,
+  "sqft": 1130,
+  "section": "Single wide",
+  "series": [
+   "Suwannee Valley"
+  ],
+  "images": [
+   "/homes/buck-creek/0.jpg",
+   "/homes/buck-creek/1.jpg",
+   "/homes/buck-creek/2.jpg",
+   "/homes/buck-creek/3.jpg",
+   "/homes/buck-creek/4.jpg",
+   "/homes/buck-creek/5.jpg",
+   "/homes/buck-creek/6.jpg",
+   "/homes/buck-creek/7.jpg",
+   "/homes/buck-creek/8.jpg",
+   "/homes/buck-creek/9.jpg",
+   "/homes/buck-creek/10.jpg",
+   "/homes/buck-creek/11.jpg",
+   "/homes/buck-creek/12.jpg",
+   "/homes/buck-creek/13.jpg",
+   "/homes/buck-creek/14.jpg",
+   "/homes/buck-creek/15.jpg",
+   "/homes/buck-creek/16.jpg",
+   "/homes/buck-creek/17.jpg",
+   "/homes/buck-creek/18.jpg",
+   "/homes/buck-creek/19.jpg",
+   "/homes/buck-creek/20.jpg",
+   "/homes/buck-creek/21.jpg",
+   "/homes/buck-creek/22.jpg",
+   "/homes/buck-creek/23.jpg",
+   "/homes/buck-creek/24.jpg",
+   "/homes/buck-creek/25.jpg"
+  ],
+  "tour": "gqievMsKteJ",
+  "floorPlan": null
+ },
+ {
   "slug": "buckhead",
   "name": "Buckhead",
   "beds": 3,
@@ -1278,6 +1319,41 @@
   ],
   "tour": "q5x6BKgRqEv",
   "floorPlan": "/homes/tremor/floorplan.jpg"
+ },
+ {
+  "slug": "trenton",
+  "name": "Trenton",
+  "beds": 3,
+  "baths": 2.0,
+  "sqft": 1352,
+  "section": null,
+  "series": [
+   "Suwannee Valley"
+  ],
+  "images": [
+   "/homes/trenton/0.jpg",
+   "/homes/trenton/1.jpg",
+   "/homes/trenton/2.jpg",
+   "/homes/trenton/3.jpg",
+   "/homes/trenton/4.jpg",
+   "/homes/trenton/5.jpg",
+   "/homes/trenton/6.jpg",
+   "/homes/trenton/7.jpg",
+   "/homes/trenton/8.jpg",
+   "/homes/trenton/9.jpg",
+   "/homes/trenton/10.jpg",
+   "/homes/trenton/11.jpg",
+   "/homes/trenton/12.jpg",
+   "/homes/trenton/13.jpg",
+   "/homes/trenton/14.jpg",
+   "/homes/trenton/15.jpg",
+   "/homes/trenton/16.jpg",
+   "/homes/trenton/17.jpg",
+   "/homes/trenton/18.jpg",
+   "/homes/trenton/19.jpg"
+  ],
+  "tour": "7NQbUt8pT8B",
+  "floorPlan": null
  },
  {
   "slug": "tswift",

@@ -7,7 +7,7 @@ import HomeCard from "../../components/HomeCard";
 import Gallery from "../../components/Gallery";
 import { ArrowRight } from "../../components/Icons";
 import Nav from "../../components/Nav";
-import { cover, getHome, homes, homeAlt } from "../../lib/homes";
+import { cover, getHome, homes, homeAlt, isClearance } from "../../lib/homes";
 import { isOnLot } from "../../lib/lot";
 import Image from "next/image";
 import { pageMetadata } from "../../lib/seo";
@@ -74,10 +74,16 @@ export default async function HomePage({ params }: Props) {
                       On our lot: walk through it today
                     </p>
                   )}
-                  {home.price && (
+                  {home.price ? (
                     <p className="rounded-sm bg-clay px-3 py-1.5 font-[family-name:var(--font-oswald)] text-sm tracking-[0.1em] text-white uppercase">
                       Clearance: now {usd(home.price)}
                     </p>
+                  ) : (
+                    isClearance(home.slug) && (
+                      <p className="rounded-sm bg-clay px-3 py-1.5 font-[family-name:var(--font-oswald)] text-sm tracking-[0.1em] text-white uppercase">
+                        Clearance Sale: call for price
+                      </p>
+                    )
                   )}
                 </div>
                 <dl className="mt-8 grid grid-cols-3 gap-3">

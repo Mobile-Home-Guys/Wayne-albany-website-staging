@@ -15,7 +15,7 @@ export default function MeetUs() {
     <section className="px-4 py-28 sm:px-6">
       <div className="mx-auto grid max-w-[1300px] items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
         <Reveal variant="reveal-window">
-          <YouTube id="wYEFp2tG1Jw" title="Why Wait for Black Friday? | Wayne Frier of Albany" />
+          <YouTube id="wYEFp2tG1Jw" title="Santa Specials | Wayne Frier of Albany" />
         </Reveal>
         <div>
           <Reveal as="p" className="kicker">
