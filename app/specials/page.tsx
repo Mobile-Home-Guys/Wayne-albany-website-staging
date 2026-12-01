@@ -9,7 +9,7 @@ import { site, usd } from "../lib/site";
 
 export const metadata = pageMetadata({
   title: `Mobile Home Specials & Clearance Homes | ${site.fullName}`,
-  description: `Monthly mobile home specials and the clearance home of the month at ${site.fullName} in ${site.city}. Call ${site.phone} for current specials.`,
+  description: `Santa Specials and the Clearance Sale at ${site.fullName} in ${site.city}. Call ${site.phone} for current specials and clearance pricing.`,
   path: "/specials",
 });
 
@@ -41,13 +41,16 @@ export default function SpecialsPage() {
 
         <section className="px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-[1200px]">
-            <h2 className="display text-[clamp(2.2rem,4vw,3rem)]">Clearance home of the month</h2>
+            <h2 className="display text-[clamp(2.2rem,4vw,3rem)]">Clearance Sale</h2>
+            <p className="mt-3 max-w-2xl text-lg text-muted">
+              These homes are on clearance at {site.address.street}. Call {site.phone} for clearance pricing.
+            </p>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {clearance.map((h) => (
                 <div key={h.slug}>
                   <HomeCard home={h} heading="h3" sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
                   <p className="sr-only">
-                    {specs(h)}, now {usd(h.price!)}
+                    {specs(h)}, {h.price ? `now ${usd(h.price)}` : "on clearance, call for price"}
                   </p>
                 </div>
               ))}
@@ -57,10 +60,10 @@ export default function SpecialsPage() {
 
         <section className="bg-band px-4 py-20 sm:px-6">
           <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-            <YouTube id="wYEFp2tG1Jw" title="Why Wait for Black Friday? | Wayne Frier of Albany" />
+            <YouTube id="wYEFp2tG1Jw" title="Santa Specials | Wayne Frier of Albany" />
             <div>
               <p className="kicker">On TV in southwest Georgia</p>
-              <h2 className="display mt-3 text-[clamp(2.2rem,4vw,3rem)]">Why wait for Black Friday?</h2>
+              <h2 className="display mt-3 text-[clamp(2.2rem,4vw,3rem)]">Santa Specials</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">
                 Specials change every month. Call {site.phone} for current pricing, or stop by {site.address.street} and
                 we&rsquo;ll show you everything that&rsquo;s marked down on the lot.

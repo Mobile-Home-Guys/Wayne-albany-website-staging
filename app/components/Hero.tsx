@@ -53,7 +53,10 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-steel to-transparent" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1300px] flex-1 flex-col justify-center px-4 py-16 sm:px-6">
-        <p className="kicker hero-in !text-gold">Albany, Georgia · Locally owned &amp; operated</p>
+        <p className="hero-in inline-flex self-start rounded-sm border-2 border-gold bg-steel/60 px-4 py-2 font-[family-name:var(--font-oswald)] text-[clamp(1.05rem,2vw,1.35rem)] tracking-[0.12em] text-gold uppercase backdrop-blur">
+          Home of the Lifetime Warranty
+        </p>
+        <p className="kicker hero-in mt-5 !text-gold [animation-delay:50ms]">Albany, Georgia · Locally owned &amp; operated</p>
         <h1 className="display hero-in mt-5 max-w-3xl text-[clamp(3rem,8vw,6.5rem)] [animation-delay:100ms]">
           Your home is
           <br />

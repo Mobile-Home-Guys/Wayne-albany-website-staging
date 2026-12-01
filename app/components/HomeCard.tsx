@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cover, homeAlt, specs, type Home } from "../lib/homes";
+import { cover, homeAlt, isClearance, specs, type Home } from "../lib/homes";
 import { isOnLot } from "../lib/lot";
 import { usd } from "../lib/site";
 import { ArrowRight } from "./Icons";
@@ -41,10 +41,16 @@ export default function HomeCard({
               On the lot
             </span>
           )}
-          {home.price && (
+          {home.price ? (
             <span className="rounded-sm bg-clay px-2.5 py-1 font-[family-name:var(--font-oswald)] text-xs tracking-[0.1em] text-white uppercase shadow">
               Now {usd(home.price)}
             </span>
+          ) : (
+            isClearance(home.slug) && (
+              <span className="rounded-sm bg-clay px-2.5 py-1 font-[family-name:var(--font-oswald)] text-xs tracking-[0.1em] text-white uppercase shadow">
+                Clearance Sale
+              </span>
+            )
           )}
         </div>
         {home.tour && (
