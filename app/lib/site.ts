@@ -12,6 +12,8 @@ export const site = {
   /** Cascade Loans online prequalification, linked from the old site's header. */
   prequalifyUrl: "https://askcade.cascadeloans.com/dealer/229-446-0771/applyprocess/prequalify",
   tagline: "Best prices. Guaranteed.",
+  /** The dealership asked for this to be featured prominently (Dec 1, 2026). */
+  warranty: "Home of the Lifetime Warranty",
   /** Nearby communities the lot serves, for copy and structured data. */
   serviceArea: ["Albany", "Leesburg", "Sylvester", "Camilla", "Dawson", "Americus", "Moultrie", "Tifton", "Cordele", "Pelham"],
   /** Canonical origin used for metadata, the sitemap and structured data. Set NEXT_PUBLIC_SITE_URL to override (e.g. a staging host). */

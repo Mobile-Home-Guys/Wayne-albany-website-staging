@@ -7,6 +7,7 @@ import PhenomenalFive from "./components/PhenomenalFive";
 import Features from "./components/Features";
 import Specials from "./components/Specials";
 import Hero from "./components/Hero";
+import WarrantyBanner from "./components/WarrantyBanner";
 import Nav from "./components/Nav";
 import Series from "./components/Series";
 
@@ -23,6 +24,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <WarrantyBanner />
         <Features />
         <OnTheLot />
         <PhenomenalFive />

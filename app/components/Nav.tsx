@@ -37,7 +37,10 @@ export default function Nav() {
         className={`overflow-hidden bg-clay text-white transition-all duration-500 ${scrolled ? "max-h-0" : "max-h-12"}`}
       >
         <div className="mx-auto flex max-w-[1300px] items-center justify-between gap-4 px-4 py-2 text-[13px] font-medium sm:px-6">
-          <span className="font-[family-name:var(--font-oswald)] tracking-[0.12em] uppercase">{site.tagline}</span>
+          <span className="font-[family-name:var(--font-oswald)] tracking-[0.12em] uppercase">
+            {site.warranty}
+            <span className="hidden md:inline"> · {site.tagline}</span>
+          </span>
           <a
             href={site.mapUrl}
             target="_blank"
