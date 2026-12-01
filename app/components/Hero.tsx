@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { homes } from "../lib/homes";
 import { lot } from "../lib/lot";
 import { site } from "../lib/site";
-import { ArrowRight, PhoneIcon } from "./Icons";
+import { ArrowRight, PhoneIcon, ShieldIcon } from "./Icons";
 
 /** Full-bleed dusk photo of a Live Oak home, headline on the left, with a quick-facts bar along the bottom. */
 export default function Hero() {
@@ -53,8 +53,9 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-steel to-transparent" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1300px] flex-1 flex-col justify-center px-4 py-16 sm:px-6">
-        <p className="hero-in inline-flex self-start rounded-sm border-2 border-gold bg-steel/60 px-4 py-2 font-[family-name:var(--font-oswald)] text-[clamp(1.05rem,2vw,1.35rem)] tracking-[0.12em] text-gold uppercase backdrop-blur">
-          Home of the Lifetime Warranty
+        <p className="hero-in inline-flex items-center gap-3 self-start rounded-md bg-gold px-5 py-3 font-[family-name:var(--font-oswald)] text-[clamp(1.3rem,3vw,2rem)] leading-tight tracking-[0.08em] text-ink uppercase shadow-lg">
+          <ShieldIcon className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
+          {site.warranty}
         </p>
         <p className="kicker hero-in mt-5 !text-gold [animation-delay:50ms]">Albany, Georgia · Locally owned &amp; operated</p>
         <h1 className="display hero-in mt-5 max-w-3xl text-[clamp(3rem,8vw,6.5rem)] [animation-delay:100ms]">
