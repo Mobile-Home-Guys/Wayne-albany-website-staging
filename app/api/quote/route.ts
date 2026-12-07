@@ -1,9 +1,14 @@
+import { deliverLead } from "../../lib/ghl";
+
 const REQUIRED = ["name", "email", "phone", "buyerType"] as const;
 const FIELDS = [...REQUIRED, "budget", "location"] as const;
 
 /**
- * Receives quote requests from the closing-section form.
- * Set LEAD_WEBHOOK_URL (e.g. a CRM or Zapier hook) to forward each lead as JSON.
+ * Receives quote requests from the closing-section form. Each lead goes to GHL
+ * when GHL_API_TOKEN (or GHL_API_KEY) and GHL_LOCATION_ID are set, and as JSON
+ * to LEAD_WEBHOOK_URL (e.g. a Zapier hook) when that is set; see
+ * app/lib/ghl.ts. When neither took it, the form shows the error with the
+ * phone number.
  */
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -15,17 +20,23 @@ export async function POST(request: Request) {
     return Response.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  const hook = process.env.LEAD_WEBHOOK_URL;
-  if (!hook) {
-    console.log("Quote request (LEAD_WEBHOOK_URL not set):", lead);
-    return Response.json({ ok: true });
-  }
-
-  const res = await fetch(hook, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...lead, source: "waynefrierhomesalbany.com", submittedAt: new Date().toISOString() }),
-  }).catch(() => null);
-  if (!res?.ok) return Response.json({ error: "Could not deliver lead" }, { status: 502 });
+  const result = await deliverLead(
+    {
+      form: "quote",
+      source: "Website – Quote Form",
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone,
+      details: {
+        "What best describes you?": lead.buyerType,
+        Budget: lead.budget,
+        Location: lead.location,
+      },
+      /* The webhook copy keeps the shape it has always had. */
+      webhookBody: { ...lead, source: "waynefrierhomesalbany.com", submittedAt: new Date().toISOString() },
+    },
+    "quote",
+  );
+  if (!result.ok) return Response.json({ error: "Could not deliver lead" }, { status: 502 });
   return Response.json({ ok: true });
 }
