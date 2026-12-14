@@ -9,6 +9,7 @@ import { bareName } from "@/app/lib/customizer/journey";
 import { optionGroupsFor } from "@/app/lib/customizer/options";
 import { num } from "@/app/lib/customizer/bridge";
 import { getListing } from "@/app/lib/customizer/listing";
+import { cover, getHome, homeAlt } from "@/app/lib/homes";
 import { site } from "@/app/lib/customizer/bridge";
 import Nav from "@/app/components/Nav";
 import { Footer } from "@/app/components/Closing";
@@ -32,11 +33,16 @@ export async function generateMetadata(props: PageProps<"/homes/[slug]/customize
   if (!listing || !customizerFor(slug)) return { title: "Home not found" };
   const title = `Design your ${bareName(listing.name)}`;
   const description = `Pick the colors for the ${bareName(listing.name)} on its real photographs — ${listing.beds} bed, ${listing.baths} bath, ${num(listing.sqft)} sq ft — then send the build to ${site.name} for a quote.`;
+  // This openGraph object replaces the layout's, image included, so name
+  // the home's own cover photo for the link preview.
+  const home = getHome(slug);
+  const images = home ? [{ url: cover(home), alt: homeAlt(home) }] : undefined;
   return {
     title,
     description,
     alternates: { canonical: `/homes/${slug}/customize` },
-    openGraph: { title: `${title} · ${site.short}`, description, url: `/homes/${slug}/customize` },
+    openGraph: { title: `${title} · ${site.short}`, description, url: `/homes/${slug}/customize`, images },
+    ...(images && { twitter: { card: "summary_large_image", images } }),
   };
 }
 
