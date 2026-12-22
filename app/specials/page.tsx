@@ -1,9 +1,9 @@
+import Image from "next/image";
 import { CallToAction, Footer } from "../components/Closing";
 import HomeCard from "../components/HomeCard";
 import JsonLd, { breadcrumbSchema } from "../components/JsonLd";
 import Nav from "../components/Nav";
-import YouTube from "../components/YouTube";
-import { clearance, specs } from "../lib/homes";
+import { clearance, cover, getHome, homeAlt, specs } from "../lib/homes";
 import { pageMetadata } from "../lib/seo";
 import { site, usd } from "../lib/site";
 
@@ -16,6 +16,7 @@ export const metadata = pageMetadata({
 const perks = ["Unbeatable selection", "Reduced prices", "Premium upgrades", "Quality construction"];
 
 export default function SpecialsPage() {
+  const featured = getHome("monster-mansion");
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Specials", path: "/specials" }])} />
@@ -60,13 +61,23 @@ export default function SpecialsPage() {
 
         <section className="bg-band px-4 py-20 sm:px-6">
           <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-            <YouTube id="wYEFp2tG1Jw" title="Santa Specials | Wayne Frier of Albany" />
+            {featured && (
+              <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-steel">
+                <Image
+                  src={cover(featured)}
+                  alt={homeAlt(featured)}
+                  fill
+                  sizes="(min-width: 1024px) 640px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
             <div>
-              <p className="kicker">On TV in southwest Georgia</p>
+              <p className="kicker">At {site.fullName}</p>
               <h2 className="display mt-3 text-[clamp(2.2rem,4vw,3rem)]">Santa Specials</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">
-                Specials change every month. Call {site.phone} for current pricing, or stop by {site.address.street} and
-                we&rsquo;ll show you everything that&rsquo;s marked down on the lot.
+                Specials change every month. Call {site.phone} for current pricing, or stop by {site.address.street}{" "}
+                and we&rsquo;ll show you everything that&rsquo;s marked down on the lot.
               </p>
             </div>
           </div>
