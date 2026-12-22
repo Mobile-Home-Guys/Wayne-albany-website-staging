@@ -1,10 +1,13 @@
+import Image from "next/image";
+import Link from "next/link";
+import { cover, getHome, homeAlt } from "../lib/homes";
 import { site } from "../lib/site";
 import { ArrowRight, Check, PhoneIcon } from "./Icons";
 import Reveal from "./Reveal";
-import YouTube from "./YouTube";
 
-/** The dealership's own TV spot, a personal "ask for Leon" note, financing, and the towns we deliver to. */
+/** A Santa Specials photo link, a personal "ask for Leon" note, financing, and the towns we deliver to. */
 export default function MeetUs() {
+  const featured = getHome("monster-mansion");
   const steps = [
     "Prequalify online in a few minutes",
     "Walk through homes on the lot",
@@ -15,7 +18,21 @@ export default function MeetUs() {
     <section className="px-4 py-28 sm:px-6">
       <div className="mx-auto grid max-w-[1300px] items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
         <Reveal variant="reveal-window">
-          <YouTube id="wYEFp2tG1Jw" title="Santa Specials | Wayne Frier of Albany" />
+          {featured && (
+            <Link href="/specials" className="group relative block aspect-[3/2] overflow-hidden rounded-lg bg-steel">
+              <Image
+                src={cover(featured)}
+                alt={homeAlt(featured)}
+                fill
+                sizes="(min-width: 1024px) 690px, 100vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-gradient-to-t from-black/85 to-transparent p-5 pt-16 text-white sm:p-7 sm:pt-20">
+                <span className="display text-[clamp(1.8rem,3.5vw,2.8rem)]">Santa Specials</span>
+                <ArrowRight className="h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          )}
         </Reveal>
         <div>
           <Reveal as="p" className="kicker">
